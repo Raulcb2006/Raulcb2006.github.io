@@ -1,311 +1,955 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raul Cini Bamban | Portfólio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-   * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfólio de Raul Cini Bamban - Desenvolvedor Full Stack.">
+<title>Raul Cini Bamban | Desenvolvedor Full Stack</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080f1c;
+    --surface: #101c2d;
+    --surface2: #14243a;
+    --text: #e5edf8;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --blue: #2563eb;
+    --border: rgba(148,163,184,.15);
+    --header: rgba(8,15,28,.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-  background: #0f172a;
-  color: #e5e7eb;
-  line-height: 1.6;
-  transition: background 0.3s, color 0.3s;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: .3s;
 }
 
-/* ===== HEADER CENTRALIZADO CORRETAMENTE ===== */
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    background: var(--header);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.navlinks {
+    display: flex;
+    gap: 22px;
+}
+
+.navlinks a {
+    color: var(--muted);
+    font-size: .85rem;
+    transition: .2s;
+}
+
+.navlinks a:hover {
+    color: var(--accent);
+}
+
+.theme {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* HERO */
+
 header {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 130px 0 80px;
+
+    background:
+        radial-gradient(ellipse at 80% 35%, rgba(37,99,235,.22), transparent 40%),
+        radial-gradient(ellipse at 10% 85%, rgba(14,165,233,.12), transparent 35%);
 }
 
-header > div {
-  max-width: 700px;
-  width: 100%;
-  margin: 0 auto;
+header::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(56,189,248,.15);
+    border-radius: 50%;
+    right: -160px;
+    top: 15%;
+    box-shadow:
+        0 0 0 45px rgba(56,189,248,.025),
+        0 0 0 90px rgba(56,189,248,.02);
 }
 
-header h1 {
-  font-size: 3rem;
+.hero {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
 }
 
-header span {
-  color: #38bdf8;
+.eyebrow {
+    font-family: 'Fira Code', monospace;
+    color: var(--accent);
+    font-size: .85rem;
+    margin-bottom: 22px;
 }
 
-header p {
-  margin: 20px auto;
-  font-size: 1.2rem;
+.eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+    margin-right: 10px;
+    vertical-align: middle;
 }
 
-/* ===== BOTÃO ===== */
+h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.lead {
+    color: var(--muted);
+    max-width: 720px;
+    font-size: 1.1rem;
+    margin: 25px 0 30px;
+}
+
+.actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
 .btn {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 30px;
-  border-radius: 30px;
-  background: #38bdf8;
-  color: #020617;
-  font-weight: 600;
-  text-decoration: none;
-  transition: 0.3s;
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: .9rem;
+    transition: .3s;
 }
 
 .btn:hover {
-  background: #0ea5e9;
+    transform: translateY(-4px);
 }
 
-/* ===== SECTIONS ===== */
+.primary {
+    background: var(--accent);
+    color: #06111e;
+}
+
+.outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+}
+
+/* TERMINAL */
+
+.terminal {
+    margin-top: 55px;
+    max-width: 650px;
+    background: #0b1422;
+    border: 1px solid rgba(56,189,248,.2);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.terminal-header {
+    background: #17263a;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.dot:nth-child(1) { background: #f87171; }
+.dot:nth-child(2) { background: #fbbf24; }
+.dot:nth-child(3) { background: #4ade80; }
+
+.terminal-title {
+    color: #94a3b8;
+    font: .75rem 'Fira Code', monospace;
+    margin-left: 10px;
+}
+
+.terminal-body {
+    padding: 20px;
+    font: .82rem 'Fira Code', monospace;
+    color: #cbd5e1;
+    line-height: 2;
+}
+
+.code-blue { color: #38bdf8; }
+.code-green { color: #86efac; }
+.code-purple { color: #c084fc; }
+.code-yellow { color: #facc15; }
+
+/* TECH */
+
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 35px;
+    color: var(--muted);
+    font: .82rem 'Fira Code', monospace;
+}
+
+.tech span::before {
+    content: "// ";
+    color: var(--accent);
+}
+
+/* SECTIONS */
+
 section {
-  padding: 80px 10%;
+    padding: 85px 0;
+}
+
+.heading {
+    margin-bottom: 35px;
+}
+
+.kicker {
+    font: .8rem 'Fira Code', monospace;
+    color: var(--accent);
+    letter-spacing: 1px;
 }
 
 h2 {
-  font-size: 2.2rem;
-  margin-bottom: 30px;
-  color: #38bdf8;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-top: 8px;
 }
 
-.about,
-.skills,
-.timeline {
-  max-width: 900px;
-  margin: auto;
+.intro {
+    color: var(--muted);
+    max-width: 700px;
+    margin-top: 12px;
 }
-.about p {
-    font-size: 20px;
+
+/* ABOUT */
+
+.panel {
+    background: linear-gradient(135deg, var(--surface), var(--surface2));
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 35px;
 }
-/* ===== CARDS ===== */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
+
+.panel p {
+    color: var(--muted);
+}
+
+.panel p + p {
+    margin-top: 15px;
+}
+
+.panel strong {
+    color: var(--text);
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
 .card {
-  background: #020617;
-  padding: 25px;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s, background 0.3s, color 0.3s;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 24px;
+    transition: .3s;
 }
 
 .card:hover {
-  transform: translateY(-8px);
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
 }
 
-.timeline-item {
-  margin-bottom: 30px;
+.skill {
+    font-weight: 500;
 }
 
-/* ===== FOOTER ===== */
+.skill::before {
+    content: "</>";
+    display: block;
+    color: var(--accent);
+    font: 600 1rem 'Fira Code', monospace;
+    margin-bottom: 10px;
+}
+
+/* TIMELINE */
+
+.timelinegrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.timeline {
+    border-left: 1px solid rgba(56,189,248,.4);
+    margin-left: 6px;
+    padding: 0 0 30px 22px;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(56,189,248,.12);
+}
+
+.period {
+    color: var(--accent);
+    font: .8rem 'Fira Code', monospace;
+}
+
+.timeline h3 {
+    font-size: 1.05rem;
+    margin: 7px 0 3px;
+}
+
+.place {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-bottom: 8px;
+}
+
+.timeline p {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* PROJECTS */
+
+.project, .cert {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.project h3, .cert h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.project p, .cert p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-bottom: 18px;
+}
+
+.project a, .cert a {
+    color: var(--accent);
+    font-size: .9rem;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.project a:hover, .cert a:hover {
+    text-decoration: underline;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--accent);
+    background: rgba(56,189,248,.08);
+    border: 1px solid rgba(56,189,248,.2);
+    border-radius: 5px;
+    padding: 4px 9px;
+    font: .72rem 'Fira Code', monospace;
+    margin-bottom: 13px;
+}
+
+/* FOOTER */
+
 footer {
-  text-align: center;
-  padding: 30px;
-  background: #020617;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 40px 0;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 15px 0;
 }
 
 footer a {
-  color: #38bdf8;
-  text-decoration: none;
-  margin: 0 10px;
+    color: var(--accent);
+    font-size: .9rem;
+    font-weight: 600;
 }
 
-/* ===== MODO CLARO ===== */
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* LIGHT MODE */
+
 body.light {
-  background: #f8fafc;
-  color: #020617;
+    --bg: #f4f8fc;
+    --surface: #ffffff;
+    --surface2: #edf5fb;
+    --text: #102033;
+    --muted: #53657a;
+    --accent: #0284c7;
+    --border: rgba(15,23,42,.13);
+    --header: rgba(244,248,252,.9);
 }
 
-body.light h2 {
-  color: #0284c7;
+body.light header {
+    background: radial-gradient(ellipse at 80% 35%, rgba(37,99,235,.1), transparent 40%), var(--bg);
 }
 
-body.light .card {
-  background: #ffffff;
-  color: #020617;
+body.light .primary {
+    color: white;
 }
 
-body.light a {
-  color: #0284c7;
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    nav {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .navlinks {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 5px;
+    }
+
+    .navlinks a {
+        white-space: nowrap;
+    }
+
+    .timelinegrid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 0;
+    }
 }
 
-body.light footer {
-  background: #e5e7eb;
-}
+@media(max-width: 520px) {
+    h1 {
+        letter-spacing: -1px;
+    }
 
-  </style>
+    .actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .panel {
+        padding: 23px;
+    }
+
+    .terminal-body {
+        font-size: .72rem;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-  <div>
-    <h1>Olá, eu sou <span>Raul Cini Bamban</span></h1>
-    <p>Estudante de Desenvolvimento de Sistemas, apaixonado por tecnologia, aprendizado constante e criação de soluções digitais.</p>
-    <a href="#sobre" class="btn">Conheça meu trabalho</a>
-  </div>
+<!-- NAVEGAÇÃO -->
+
+<div class="topbar">
+<nav class="container">
+
+<a class="brand" href="#inicio">Raul<span>.</span></a>
+
+<div class="navlinks">
+<a href="#sobre">Sobre mim</a>
+<a href="#habilidades">Habilidades</a>
+<a href="#formacao">Formação</a>
+<a href="#experiencia">Experiência</a>
+<a href="#projetos">Projetos</a>
+<a href="#certificados">Certificados</a>
+</div>
+
+<button class="theme" id="theme" aria-label="Alternar tema">☀</button>
+
+</nav>
+</div>
+
+<!-- ENTRADA -->
+
+<header id="inicio">
+<div class="container">
+
+<div class="hero">
+
+<div class="eyebrow">Desenvolvimento de software</div>
+
+<h1>
+Olá, eu sou <span>Raul Cini Bamban.</span>
+</h1>
+
+<p class="lead">
+Desenvolvedor Full Stack formado em Análise e Desenvolvimento de Sistemas.
+Tenho interesse em engenharia de software, desenvolvimento de aplicações
+e criação de soluções digitais funcionais e bem estruturadas.
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#projetos">Conheça meus projetos</a>
+<a class="btn outline" href="#sobre">Sobre mim</a>
+</div>
+
+<!-- TERMINAL DE CÓDIGO -->
+
+<div class="terminal">
+
+<div class="terminal-header">
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="terminal-title">raul@developer: ~/portfolio</span>
+</div>
+
+<div class="terminal-body">
+
+<span class="code-purple">const</span> developer = {<br>
+
+&nbsp;&nbsp;name: <span class="code-green">"Raul Cini Bamban"</span>,<br>
+
+&nbsp;&nbsp;role: <span class="code-green">"Full Stack Developer"</span>,<br>
+
+&nbsp;&nbsp;education: <span class="code-green">"Análise e Desenvolvimento de Sistemas"</span>,<br>
+
+&nbsp;&nbsp;technologies: [<span class="code-yellow">"Java"</span>, <span class="code-yellow">"Spring Boot"</span>, <span class="code-yellow">"Angular"</span>, <span class="code-yellow">"SQL"</span>],<br>
+
+&nbsp;&nbsp;focus: <span class="code-green">"Software Development"</span>,<br>
+
+&nbsp;&nbsp;status: <span class="code-green">"Always learning"</span><br>
+
+};
+
+</div>
+</div>
+
+<div class="tech">
+<span>Java</span>
+<span>Spring Boot</span>
+<span>Angular</span>
+<span>JavaScript</span>
+<span>SQL</span>
+</div>
+
+</div>
+</div>
 </header>
 
+<main>
+
+<!-- SOBRE MIM -->
+
 <section id="sobre">
-  <div class="about">
-    <h2>Sobre mim</h2>
-    <p><p>
-  Desenvolvedor em formação, técnico em Desenvolvimento de Sistemas e atualmente
-  graduando pela Fatec Ipiranga. Busco minha primeira oportunidade como estagiário
-  ou desenvolvedor júnior, com foco em aplicar na prática os conhecimentos adquiridos
-  em projetos acadêmicos e reais. Tenho interesse em aprender continuamente,
-  trabalhar em equipe e desenvolver soluções organizadas, funcionais e bem estruturadas.
+<div class="container">
+
+<div class="heading">
+<div class="kicker">01 / Perfil</div>
+<h2>Sobre mim</h2>
+</div>
+
+<div class="panel">
+
+<p>
+Sou formado em <strong>Análise e Desenvolvimento de Sistemas pela Fatec Ipiranga</strong>
+e também concluí o curso técnico em Desenvolvimento de Sistemas pela Etec Heliópolis.
+Minha trajetória acadêmica me proporcionou uma base em programação,
+desenvolvimento web, banco de dados e engenharia de software.
 </p>
+
+<p>
+Ao longo da minha formação, participei de projetos práticos, incluindo
+o desenvolvimento de um sistema para uma Unidade Básica de Saúde,
+utilizando <strong>Java, Spring Boot, Angular e SQL</strong>.
+Essas experiências contribuíram para desenvolver minha capacidade
+de analisar problemas, organizar soluções e trabalhar em equipe.
 </p>
-  </div>
+
+<p>
+Também tive experiências com suporte técnico e atividades organizacionais.
+Sou uma pessoa proativa, organizada e comprometida com o aprendizado contínuo,
+buscando contribuir com equipes de tecnologia e evoluir no desenvolvimento
+de soluções digitais.
+</p>
+
+</div>
+</div>
 </section>
 
-<section>
-  <div class="skills">
-    <h2>Habilidades</h2>
-    <div class="skills-grid">
-      <div class="card">Lógica de Programação</div>
-      <div class="card">Python (POO)</div>
-      <div class="card">Banco de Dados</div>
-      <div class="card">Design de Interface</div>
-       <div class="card">Power BI</div>
-      <div class="card">Trabalho em Equipe</div>
-      <div class="card">Uso de Inteligência Artificial</div>
-      <div class="card">Proatividade & Organização</div>
-    </div>
-  </div>
+<!-- HABILIDADES -->
+
+<section id="habilidades">
+<div class="container">
+
+<div class="heading">
+<div class="kicker">02 / Tecnologias</div>
+<h2>Habilidades</h2>
+<p class="intro">
+Tecnologias e competências desenvolvidas durante minha formação
+e experiências práticas.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="card skill">Java</div>
+<div class="card skill">Spring Boot</div>
+<div class="card skill">Angular</div>
+<div class="card skill">JavaScript</div>
+<div class="card skill">SQL</div>
+<div class="card skill">Python e Programação Orientada a Objetos</div>
+<div class="card skill">Power BI</div>
+<div class="card skill">Suporte técnico</div>
+<div class="card skill">Análise e resolução de problemas</div>
+<div class="card skill">Organização e trabalho em equipe</div>
+
+</div>
+</div>
 </section>
 
-<section>
-  <div class="timeline">
-    <h2>Formação & Experiência</h2>
-    <div class="timeline-item">
-      <strong>Fatec Ipiranga</strong> – Graduação em Desenvolvimento de Sistemas (2025 - 2027)
-    </div>
-    <div class="timeline-item">
-      <strong>Etec Heliópolis</strong> – Técnico em Desenvolvimento de Sistemas (2022 - 2024)
-    </div>
-    <div class="timeline-item">
-      <strong>Exército Brasileiro</strong> – Informática (2025)<br>
-      Suporte a sistemas, criação de contas e resolução de problemas de rede e acesso.
-    </div>
-  </div>
-</section>
-<section>
-  <div class="about">
-    <h2>Projetos</h2>
-    <div class="skills-grid">
-      <div class="card">
-        <h3>TCC – Site para ONG</h3>
-        <p>Projeto de conclusão do curso técnico. Desenvolvimento de um sistema web integrado a um site institucional, permitindo que o administrador cadastre e gerencie projetos que são exibidos dinamicamente no site da ONG.</p>
-        <a href="https://github.com/Raulcb2006/TCC" target="_blank">Ver repositório</a>
-      </div>
-      <div class="card">
-        <h3>PI – Sistema para UBS</h3>
-        <p>Projeto Integrador em desenvolvimento na Fatec. Sistema voltado para Unidades Básicas de Saúde, com cadastro de médicos, pacientes e gerenciamento de consultas, focado em organização e eficiência no atendimento.</p>
-        <a href="https://github.com/Raulcb2006/ubs-repo" target="_blank">Ver repositório</a>
-      </div>
-      <div class="card">
-        <h3>Fábrica de Software</h3>
-        <p>Site institucional para uma empresa fictícia de tecnologia, desenvolvido com páginas simples, layout profissional e foco em apresentação de serviços e identidade visual.</p>
-        <a href="https://github.com/Raulcb2006/Fabrica_Software" target="_blank">Ver repositório</a>
-      </div>
-    </div>
-  </div>
-</section>
-  <section>
-  <div class="skills">
-    <h2>Certificados</h2>
-    <div class="skills-grid">
-    <div class="card">
-        <h3>Power BI</h3>
-        <p>Fundação Bradesco • 2026</p>
-        <a href="powerbi.pdf" target="_blank">Ver certificado</a>
-      </div>
-      
-      <div class="card">
-        <h3>Administrando Banco de Dados</h3>
-        <p>Fundação Bradesco • 2024</p>
-        <a href="admdbda.pdf" target="_blank">Ver certificado</a>
-      </div>
-      
-     <div class="card">
-        <h3>Imersão Dev com Google Gemini</h3>
-        <p>Alura • 2024</p>
-        <a href="gemini.pdf" target="_blank">Ver certificado</a>
-      </div>
-      
-         <div class="card">
-        <h3>Implementando Banco de Dados</h3>
-        <p>Fundação Bradesco • 2024</p>
-        <a href="imbda.pdf" target="_blank">Ver certificado</a>
-      </div>
-      
-        <div class="card">
-        <h3>Fundamentos de UX</h3>
-        <p>Italents • 2024</p>
-        <a href="ux.pdf" target="_blank">Ver certificado</a>
-      </div> 
-      
-       <div class="card">
-        <h3>Python – Programação Orientada a Objetos</h3>
-        <p>Fundação Bradesco • 2023</p>
-        <a href="python.pdf" target="_blank">Ver certificado</a>
-      </div>
-    
-      <div class="card">
-        <h3>Core Skills</h3>
-        <p>Italents • 2023</p>
-        <a href="core.pdf" target="_blank">Ver certificado</a>
-      </div>
-      
-      <div class="card">
-        <h3>Lógica de Programação</h3>
-        <p>Italents • 2023</p>
-        <a href="logica.pdf" target="_blank">Ver certificado</a>
-      </div>
-    </div>
-  </div>
+<!-- FORMAÇÃO -->
+
+<section id="formacao">
+<div class="container">
+
+<div class="heading">
+<div class="kicker">03 / Educação</div>
+<h2>Formação</h2>
+</div>
+
+<div class="timelinegrid">
+<div>
+
+<div class="timeline">
+<div class="period">2025 – 2026</div>
+<h3>Análise e Desenvolvimento de Sistemas</h3>
+<div class="place">Fatec Ipiranga</div>
+<p>
+Graduação concluída, com formação em desenvolvimento de sistemas,
+programação, banco de dados e projetos de software.
+</p>
+</div>
+
+<div class="timeline">
+<div class="period">2022 – 2024</div>
+<h3>Técnico em Desenvolvimento de Sistemas</h3>
+<div class="place">Etec Heliópolis</div>
+<p>
+Formação técnica com fundamentos de programação,
+desenvolvimento de aplicações e banco de dados.
+</p>
+</div>
+
+</div>
+</div>
+</div>
 </section>
 
+<!-- EXPERIÊNCIA -->
+
+<section id="experiencia">
+<div class="container">
+
+<div class="heading">
+<div class="kicker">04 / Trajetória profissional</div>
+<h2>Experiência</h2>
+</div>
+
+<div class="timelinegrid">
+<div>
+
+<div class="timeline">
+<div class="period">2026</div>
+<h3>Estagiário – PROATI</h3>
+<div class="place">E.E. Raul Fonseca</div>
+<p>
+Atuação em suporte organizacional e apoio às atividades de tecnologia,
+incluindo suporte a sistemas e plataformas educacionais e
+manutenção de impressoras.
+</p>
+</div>
+
+<div class="timeline">
+<div class="period">2025</div>
+<h3>Serviço Militar – Exército Brasileiro</h3>
+<div class="place">Base de Administração e Apoio do Ibirapuera</div>
+<p>
+Experiência em ambiente institucional, com atividades de apoio
+administrativo e suporte, desenvolvendo organização, responsabilidade,
+disciplina e trabalho em equipe.
+</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJETOS -->
+
+<section id="projetos">
+<div class="container">
+
+<div class="heading">
+<div class="kicker">05 / Trabalhos</div>
+<h2>Projetos</h2>
+<p class="intro">
+Projetos acadêmicos e práticos desenvolvidos durante minha trajetória.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card project">
+<span class="tag">PHP</span>
+<h3>TCC – Site para ONG</h3>
+<p>
+Projeto de conclusão do curso técnico. Desenvolvimento de um sistema web
+integrado a um site institucional, permitindo que o administrador
+cadastre e gerencie projetos que são exibidos dinamicamente no site da ONG.
+</p>
+<a href="https://github.com/Raulcb2006/TCC" target="_blank" rel="noopener noreferrer">
+Ver repositório ↗
+</a>
+</article>
+
+<article class="card project">
+<span class="tag">Java · Spring Boot · Angular</span>
+<h3>PI – Sistema para UBS</h3>
+<p>
+Projeto Integrador desenvolvido na Fatec. Sistema voltado para Unidades
+Básicas de Saúde, com cadastro de médicos, pacientes e gerenciamento
+de consultas, focado em organização e eficiência no atendimento.
+</p>
+<a href="https://github.com/Raulcb2006/ubs-repo" target="_blank" rel="noopener noreferrer">
+Ver repositório ↗
+</a>
+</article>
+
+<article class="card project">
+<span class="tag">Desenvolvimento Web</span>
+<h3>Fábrica de Software</h3>
+<p>
+Site institucional para uma empresa fictícia de tecnologia,
+desenvolvido com páginas simples, layout profissional e foco
+em apresentação de serviços e identidade visual.
+</p>
+<a href="https://github.com/Raulcb2006/Fabrica_Software" target="_blank" rel="noopener noreferrer">
+Ver repositório ↗
+</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- CERTIFICADOS -->
+
+<section id="certificados">
+<div class="container">
+
+<div class="heading">
+<div class="kicker">06 / Aprendizado</div>
+<h2>Certificados</h2>
+</div>
+
+<div class="grid">
+
+<article class="card cert">
+<h3>Cloud Foundations</h3>
+<p>Amazon Web Services (AWS) • 2026</p>
+<a href="aws.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+<article class="card cert">
+<h3>Power BI</h3>
+<p>Fundação Bradesco • 2026</p>
+<a href="powerbi.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+<article class="card cert">
+<h3>Administrando Banco de Dados</h3>
+<p>Fundação Bradesco • 2024</p>
+<a href="admdbda.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+<article class="card cert">
+<h3>Imersão Dev com Google Gemini</h3>
+<p>Alura • 2024</p>
+<a href="gemini.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+<article class="card cert">
+<h3>Implementando Banco de Dados</h3>
+<p>Fundação Bradesco • 2024</p>
+<a href="imbda.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+<article class="card cert">
+<h3>Fundamentos de UX</h3>
+<p>Italents • 2024</p>
+<a href="ux.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+<article class="card cert">
+<h3>Python – Programação Orientada a Objetos</h3>
+<p>Fundação Bradesco • 2023</p>
+<a href="python.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+<article class="card cert">
+<h3>Core Skills</h3>
+<p>Italents • 2023</p>
+<a href="core.pdf" target="_blank">Ver certificado ↗</a>
+</article>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
 
 <footer>
-  <p>📧 raulcbamban@gmail.com | 📱 (11) 98557-4470</p>
-  <p>
-    <a href="https://github.com/Raulcb2006" target="_blank">GitHub</a>
-  </p>
+<div class="container">
+
+<p>📧 raulcbamban@gmail.com &nbsp; | &nbsp; 📱 (11) 98557-4470</p>
+
+<div class="footer-links">
+
+<a href="https://github.com/Raulcb2006" target="_blank" rel="noopener noreferrer">
+GitHub ↗
+</a>
+
+<a href="https://www.linkedin.com/in/raul-cini-bamban" target="_blank" rel="noopener noreferrer">
+LinkedIn ↗
+</a>
+
+</div>
+
+<p style="font-size:.78rem;margin-top:18px">
+© <span id="year"></span> Raul Cini Bamban. Todos os direitos reservados.
+</p>
+
+</div>
 </footer>
 
 <script>
-  const btn = document.createElement('button');
-  btn.innerText = '🌙 / ☀️';
-  btn.style.position = 'fixed';
-  btn.style.bottom = '20px';
-  btn.style.right = '20px';
-  btn.style.padding = '12px 14px';
-  btn.style.borderRadius = '50%';
-  btn.style.border = 'none';
-  btn.style.cursor = 'pointer';
-  btn.style.background = '#38bdf8';
-  btn.style.fontSize = '16px';
-  document.body.appendChild(btn);
+const toggle = document.getElementById('theme');
 
-  btn.onclick = () => {
+toggle.addEventListener('click', () => {
     document.body.classList.toggle('light');
-  };
-</script>
 
+    toggle.textContent =
+        document.body.classList.contains('light') ? '☾' : '☀';
+});
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+</script>
 
 </body>
 </html>
